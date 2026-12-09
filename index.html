@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: terna e segura, de quem já passou pelas noites difíceis; sem promessas milagrosas
-   IDEA: a página atravessa uma noite, começa no céu azul-noite da capa e termina no "boas noites"
-   PICTURE: a capa real do guia em destaque, rodeada pelas ilustrações do quarto, da mãe e do bebé
-   COLOUR and TYPE: azul-noite da capa #1F2A5E, céu #2F49B8, creme-lua #FFE3A0 nos botões; Fraunces (como na capa) + Nunito
-   LAYOUT: coluna de 1120px, faixas a toda a largura alternando noite e claro, fotos grandes com cantos suaves */
+  IDEA: a página atravessa uma noite, começa no céu azul-noite da capa e termina no "boas noites"
+  PICTURE: a capa real do guia em destaque, rodeada pelas ilustrações do quarto, da mãe e do bebé
+  COLOUR and TYPE: azul-noite da capa #1F2A5E, céu #2F49B8, creme-lua #FFE3A0 nos botões; Fraunces (como na capa) + Nunito
+  LAYOUT: coluna de 1120px, faixas a toda a largura alternando noite e claro, fotos grandes com cantos suaves */
 :root{color-scheme:light dark;--night:#1F2A5E;--deep:#141B45;--sky:#2F49B8;--moon:#FFE3A0;--gold:#FFC95C;--lav:light-dark(#EEF2FF,#182055);--bg:light-dark(#fff,#0F1538);--ink:light-dark(#1A1F3D,#EEF0FF);--soft:light-dark(#4B5274,#B8BEE2);--ok:#2E9E6A;--no:#C8413B;--line:light-dark(#DDE2F3,#2B3470)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,6 +27,11 @@ img{display:block;max-width:100%;height:auto}.band{padding:clamp(56px,8vw,104px)
 .note{font-size:13px;opacity:.7;margin-top:12px}
 @media(max-width:700px){.btn{width:100%;padding:19px 18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:#C8102E;color:#fff;text-align:center;padding:10px 12px;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.topbar span{font-variant-numeric:tabular-nums}
+body{padding-top:48px}
+@media(max-width:600px){.topbar{font-size:13px;padding:8px 8px}body{padding-top:44px}}
 </style>
 <script src="https://origem-chi-jet.vercel.app/utms.js" async></script>
 <!-- Meta Pixel Code -->
@@ -48,6 +53,9 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+<div class="topbar" id="topbar">
+ ⏰ Oferta especial encerra hoje à meia-noite · <span id="countdown">00:00:00</span>
+</div>
 
 <style>
 .hero{position:relative;color:#fff;background:#0E2A6B url(img/hero-bebe.jpg) right center/auto 100% no-repeat;overflow:hidden;min-height:clamp(520px,62vw,680px);display:flex;flex-direction:column;padding:clamp(24px,3vw,36px) max(5vw,16px) clamp(48px,6vw,80px)}
@@ -63,22 +71,22 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .top{padding-top:20px}.hg{padding-top:74vw}}
 </style>
 <header class="hero">
-  <div class="top"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M20 4a11 11 0 1 0 6 18A13 13 0 0 1 20 4z" fill="#FFE3A0"/></svg>Guia Suave do Sono</div>
-  <div class="hg">
-    <div>
-      <h1>Descubra o método gentil que ajuda o <b>seu bebé a dormir a noite inteira</b>, sem o deixar a chorar.</h1>
-      <p class="sub">Este guia foi feito com muito carinho, para que a sua maternidade seja mais leve e <b>deixe de acordar tantas vezes durante a madrugada.</b></p>
-      <a class="btn" href="#oferta">QUERO NOITES TRANQUILAS</a>
-      <div class="trust"><span><b>✓</b> +5.000 mães satisfeitas</span><span><b>✓</b> Acesso imediato</span><span><b>✓</b> Pagamento único</span><span><b>✓</b> Garantia de 14 dias</span></div>
-    </div>
+ <div class="top"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M20 4a11 11 0 1 0 6 18A13 13 0 0 1 20 4z" fill="#FFE3A0"/></svg>Guia Suave do Sono</div>
+ <div class="hg">
+  <div>
+   <h1>Acabe <b>hoje</b> com as noites em claro.<br>O seu bebé pode dormir a noite inteira - <b>sem chorar</b>.</h1>
+   <p class="sub">Mais de 5.000 mães já transformaram as suas noites. Agora é a sua vez de <b>parar de acordar de hora a hora</b> e finalmente descansar.</p>
+   <a class="btn" href="#oferta">QUERO NOITES TRANQUILAS AGORA</a>
+   <div class="trust"><span><b>✓</b> +5.000 mães satisfeitas</span><span><b>✓</b> Acesso imediato</span><span><b>✓</b> Pagamento único</span><span><b>✓</b> Garantia de 14 dias</span></div>
   </div>
+ </div>
 </header>
 <style>.intro{padding:clamp(40px,5vw,64px) max(5vw,16px);text-align:center}
 .intro p.big{font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:light-dark(#1F2A5E,#EEF0FF);max-width:640px;margin:0 auto 14px}.intro b{font-weight:800}
 .down{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--soft)}.down i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:dn 2s infinite}@keyframes dn{50%{transform:translateY(5px)}}</style>
 <section class="intro">
-  <p class="big">Em poucos minutos, <b>vai perceber como transformar as suas noites</b> e garantir um sono tranquilo ao seu bebé!</p>
-  <span class="down"><i></i>Continue a descer</span>
+ <p class="big">Em poucos minutos vai perceber <b>exatamente como fazer o seu bebé dormir a noite toda</b> - e voltar a ter a sua vida.</p>
+ <span class="down"><i></i>Continue a descer</span>
 </section>
 <style>.proof{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:30px auto 0;max-width:100%;padding:0 8px 12px;scrollbar-width:thin}
 .proof::-webkit-scrollbar{height:6px}
@@ -87,44 +95,44 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .blue2{background:#1E5BB8;color:#fff}.blue2 h2{font:400 clamp(24px,3vw,32px)/1.3 Nunito,Arial,sans-serif;max-width:720px;margin:0 auto}.blue2 h2 b{font-weight:800}
 @media(max-width:600px){.proof{margin-inline:-16px;padding:0 16px 12px}.slot{flex:0 0 78%}}</style>
 <section class="band blue2">
-  <div class="wrap c">
-    <h2>Veja o que mudou na vida de <b>mais de 5.000 mães</b> que já usaram o Guia Suave do Sono:</h2>
-        <div class="proof">
-      <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
-        <p style="margin:0 0 12px">“Comprei o guia quando o meu bebé tinha 6 meses. Acordava várias vezes por noite e eu já não aguentava. Em pouco mais de uma semana começou a dormir períodos muito maiores e agora as noites estão bem mais tranquilas.”</p>
-        <small style="opacity:.75">Ana Costa · mãe do Miguel (6 meses)</small>
-      </div>
-      <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
-        <p style="margin:0 0 12px">“Ajudou-me imenso. A minha filha de 8 meses passou a dormir melhor e eu finalmente consigo descansar. As orientações são claras e fáceis de aplicar.”</p>
-        <small style="opacity:.75">Sofia Mendes · mãe da Inês (8 meses)</small>
-      </div>
-      <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
-        <p style="margin:0 0 12px">“Estava desesperada com o sono do meu filho de 10 meses. Depois de seguir as orientações as noites melhoraram bastante. Recomendo a qualquer mãe que esteja nesta situação.”</p>
-        <small style="opacity:.75">Catarina Almeida · mãe do João (10 meses)</small>
-      </div>
-      <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
-        <p style="margin:0 0 12px">“Em cerca de 10 dias notei uma grande diferença. O meu bebé de 5 meses está a dormir mais seguido e eu já não acordo tantas vezes. Valeu a pena.”</p>
-        <small style="opacity:.75">Rita Oliveira · mãe do Tomás (5 meses)</small>
-      </div>
-      <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
-        <p style="margin:0 0 12px">“É muito prático. Consegui organizar melhor a rotina e o sono do meu filho de 1 ano melhorou. Estou bem mais descansada.”</p>
-        <small style="opacity:.75">Inês Ferreira · mãe do Duarte (1 ano)</small>
-      </div>
-      <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
-        <p style="margin:0 0 12px">“Tive resultados positivos. O meu bebé de 7 meses passou a ter noites mais calmas e eu finalmente consigo dormir melhor também.”</p>
-        <small style="opacity:.75">Mariana Santos · mãe da Beatriz (7 meses)</small>
-      </div>
-    </div>
-    <p class="note" style="margin-top:16px">Feedback de mães que aplicaram as orientações do guia. Deslize para ver mais →</p>
-    <p class="note" style="margin-top:16px">Feedback de mães que aplicaram as orientações do guia.</p>
-    <a class="btn" href="#oferta" style="margin-top:28px">QUERO TER NOITES ASSIM</a>
+ <div class="wrap c">
+  <h2>Mais de 5.000 mães já <b>acabaram com as noites sem dormir</b>. Veja o que elas dizem:</h2>
+    <div class="proof">
+   <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
+    <p style="margin:0 0 12px">“Comprei o guia quando o meu bebé tinha 6 meses. Acordava várias vezes por noite e eu já não aguentava. Em pouco mais de uma semana começou a dormir períodos muito maiores e agora as noites estão bem mais tranquilas.”</p>
+    <small style="opacity:.75">Ana Costa · mãe do Miguel (6 meses)</small>
+   </div>
+   <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
+    <p style="margin:0 0 12px">“Ajudou-me imenso. A minha filha de 8 meses passou a dormir melhor e eu finalmente consigo descansar. As orientações são claras e fáceis de aplicar.”</p>
+    <small style="opacity:.75">Sofia Mendes · mãe da Inês (8 meses)</small>
+   </div>
+   <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
+    <p style="margin:0 0 12px">“Estava desesperada com o sono do meu filho de 10 meses. Depois de seguir as orientações as noites melhoraram bastante. Recomendo a qualquer mãe que esteja nesta situação.”</p>
+    <small style="opacity:.75">Catarina Almeida · mãe do João (10 meses)</small>
+   </div>
+   <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
+    <p style="margin:0 0 12px">“Em cerca de 10 dias notei uma grande diferença. O meu bebé de 5 meses está a dormir mais seguido e eu já não acordo tantas vezes. Valeu a pena.”</p>
+    <small style="opacity:.75">Rita Oliveira · mãe do Tomás (5 meses)</small>
+   </div>
+   <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
+    <p style="margin:0 0 12px">“É muito prático. Consegui organizar melhor a rotina e o sono do meu filho de 1 ano melhorou. Estou bem mais descansada.”</p>
+    <small style="opacity:.75">Inês Ferreira · mãe do Duarte (1 ano)</small>
+   </div>
+   <div class="slot" style="color:#fff;font-size:15px;line-height:1.45;padding:22px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="color:#FFC95C;font-size:18px;letter-spacing:2px;margin-bottom:10px">★★★★★</div>
+    <p style="margin:0 0 12px">“Tive resultados positivos. O meu bebé de 7 meses passou a ter noites mais calmas e eu finalmente consigo dormir melhor também.”</p>
+    <small style="opacity:.75">Mariana Santos · mãe da Beatriz (7 meses)</small>
+   </div>
   </div>
+  <p class="note" style="margin-top:16px">Feedback de mães que aplicaram as orientações do guia. Deslize para ver mais →</p>
+  <p class="note" style="margin-top:16px">Feedback de mães que aplicaram as orientações do guia.</p>
+  <a class="btn" href="#oferta" style="margin-top:28px">QUERO TER NOITES ASSIM</a>
+ </div>
 </section>
 
 <style>.recv{background:#1E5BB8;color:#fff}.recv .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -141,23 +149,23 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .pl div{display:flex;align-items:center;gap:10px;background:#1E5BB8;color:#fff;border-radius:40px;padding:14px 20px;font-weight:700;font-size:15px;line-height:1.25;text-align:left}
 .pl svg{flex:none}@media(max-width:700px){.pl{grid-template-columns:repeat(2,minmax(0,1fr))}.pl div{font-size:14px;padding:12px 14px}}</style>
 <section class="band recv">
-  <div class="wrap g">
-    <div>
-      <span class="chip"><i>✓</i>+5.000 mães satisfeitas</span>
-      <h2>O que vai <b>receber no Guia Suave do Sono?</b></h2>
-      <p><b>O Guia Suave do Sono é um guia digital completo e prático</b>, com tudo o que precisa para ajudar o seu bebé a dormir melhor, desde o recém-nascido até aos 3 anos de idade.</p>
-    </div>
-    <div class="orb">
-      <div class="c1"><img src="img/moon-bear.jpg" alt="Bebé a dormir abraçado a um ursinho, com a lua ao fundo" loading="lazy"></div>
-      <svg class="cl" viewBox="0 0 100 60" aria-hidden="true"><path d="M20 55a18 18 0 0 1 2-36 24 24 0 0 1 45-6 20 20 0 0 1 13 42z" fill="#fff"/></svg>
-      <img class="bk" src="img/capa.jpg" alt="Capa do Guia Suave do Sono" loading="lazy">
-    </div>
+ <div class="wrap g">
+  <div>
+   <span class="chip"><i>✓</i>+5.000 mães satisfeitas</span>
+   <h2>O que vai <b>receber no Guia Suave do Sono?</b></h2>
+   <p><b>O Guia Suave do Sono é um guia digital completo e prático</b>, com tudo o que precisa para ajudar o seu bebé a dormir melhor, desde o recém-nascido até aos 3 anos de idade.</p>
   </div>
+  <div class="orb">
+   <div class="c1"><img src="img/moon-bear.jpg" alt="Bebé a dormir abraçado a um ursinho, com a lua ao fundo" loading="lazy"></div>
+   <svg class="cl" viewBox="0 0 100 60" aria-hidden="true"><path d="M20 55a18 18 0 0 1 2-36 24 24 0 0 1 45-6 20 20 0 0 1 13 42z" fill="#fff"/></svg>
+   <img class="bk" src="img/capa.jpg" alt="Capa do Guia Suave do Sono" loading="lazy">
+  </div>
+ </div>
 </section>
 <section class="band learn">
-  <div class="ico"><svg width="50" height="40" viewBox="0 0 100 70" aria-hidden="true"><path d="M22 64a20 20 0 0 1 2-40 27 27 0 0 1 50-6 22 22 0 0 1 6 46z" fill="#fff"/><path d="M38 38q5 5 10 0M56 38q5 5 10 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 48q7 6 14 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="22" font-size="16" font-weight="700" fill="#FFE3A0" font-family="Nunito">z</text></svg></div>
-  <h2>Vai aprender:</h2>
-  <div class="pl" id="pl"></div>
+ <div class="ico"><svg width="50" height="40" viewBox="0 0 100 70" aria-hidden="true"><path d="M22 64a20 20 0 0 1 2-40 27 27 0 0 1 50-6 22 22 0 0 1 6 46z" fill="#fff"/><path d="M38 38q5 5 10 0M56 38q5 5 10 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 48q7 6 14 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="22" font-size="16" font-weight="700" fill="#FFE3A0" font-family="Nunito">z</text></svg></div>
+ <h2>Vai aprender:</h2>
+ <div class="pl" id="pl"></div>
 </section>
 <style>.vs{background:#1E5BB8}.vsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:900px;margin:0 auto;padding-top:70px}
 .vc{position:relative;background:#fff;color:#1A1F3D;border-radius:22px;border:3px solid;padding:110px 30px 30px}
@@ -171,31 +179,31 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .no li i{background:#C8102E}.ok li i{background:#2FB344}
 @media(max-width:720px){.vsg{grid-template-columns:1fr;gap:100px}}</style>
 <section class="band vs">
-  <div class="vsg">
-    <div class="vc no">
-      <div class="cl"><div class="bd"></div><img src="img/acordar.jpg" alt="Bebé acordado de madrugada" loading="lazy"></div>
-      <h3>O que acontece à mãe que não põe o guia em prática:</h3>
-      <ul>
-        <li><i>✕</i><span>Acorda <b>várias vezes de madrugada</b> por causa dos despertares noturnos;</span></li>
-        <li><i>✕</i><span>O bebé só dorme <b>ao colo ou ao peito</b>;</span></li>
-        <li><i>✕</i><span>Sente-se <b>exausta por não conseguir dormir bem</b>;</span></li>
-        <li><i>✕</i><span>A maternidade <b>torna-se difícil</b> e a família vive <b>cansada e stressada</b>;</span></li>
-        <li><i>✕</i><span>As sestas são <b>curtas e com muita resistência</b>;</span></li>
-      </ul>
-    </div>
-    <div class="vc ok">
-      <div class="cl"><div class="bd"></div><img src="img/mom.jpg" alt="Mãe tranquila junto ao bebé a dormir" loading="lazy"></div>
-      <h3>O que vai acontecer depois do guia:</h3>
-      <ul>
-        <li><i>✓</i><span>O seu bebé vai aprender a <b>adormecer com autonomia</b>;</span></li>
-        <li><i>✓</i><span>As sestas <b>ficam mais longas e tranquilas</b>;</span></li>
-        <li><i>✓</i><span>Toda a família volta a ter <b>noites mais longas</b>, com <b>menos despertares durante a madrugada</b>;</span></li>
-        <li><i>✓</i><span>A sua família fica <b>mais unida e feliz</b>;</span></li>
-        <li><i>✓</i><span>A maternidade fica mais leve e <b>ganha mais tempo para cuidar de si</b>;</span></li>
-      </ul>
-    </div>
+ <div class="vsg">
+  <div class="vc no">
+   <div class="cl"><div class="bd"></div><img src="img/acordar.jpg" alt="Bebé acordado de madrugada" loading="lazy"></div>
+   <h3>O que acontece à mãe que não põe o guia em prática:</h3>
+   <ul>
+    <li><i>✕</i><span>Acorda <b>várias vezes de madrugada</b> por causa dos despertares noturnos;</span></li>
+    <li><i>✕</i><span>O bebé só dorme <b>ao colo ou ao peito</b>;</span></li>
+    <li><i>✕</i><span>Sente-se <b>exausta por não conseguir dormir bem</b>;</span></li>
+    <li><i>✕</i><span>A maternidade <b>torna-se difícil</b> e a família vive <b>cansada e stressada</b>;</span></li>
+    <li><i>✕</i><span>As sestas são <b>curtas e com muita resistência</b>;</span></li>
+   </ul>
   </div>
-  <div class="c" style="margin-top:36px"><a class="btn" href="#oferta">QUERO NOITES MAIS TRANQUILAS</a></div>
+  <div class="vc ok">
+   <div class="cl"><div class="bd"></div><img src="img/mom.jpg" alt="Mãe tranquila junto ao bebé a dormir" loading="lazy"></div>
+   <h3>O que vai acontecer depois do guia:</h3>
+   <ul>
+    <li><i>✓</i><span>O seu bebé vai aprender a <b>adormecer com autonomia</b>;</span></li>
+    <li><i>✓</i><span>As sestas <b>ficam mais longas e tranquilas</b>;</span></li>
+    <li><i>✓</i><span>Toda a família volta a ter <b>noites mais longas</b>, com <b>menos despertares durante a madrugada</b>;</span></li>
+    <li><i>✓</i><span>A sua família fica <b>mais unida e feliz</b>;</span></li>
+    <li><i>✓</i><span>A maternidade fica mais leve e <b>ganha mais tempo para cuidar de si</b>;</span></li>
+   </ul>
+  </div>
+ </div>
+ <div class="c" style="margin-top:36px"><a class="btn" href="#oferta">QUERO ACABAR COM AS NOITES SEM DORMIR</a></div>
 </section>
 <style>.who{text-align:center}.who h2{font:800 clamp(24px,3vw,30px)/1.25 Nunito,Arial,sans-serif;color:light-dark(#14306B,#EEF0FF)}
 .wl{display:grid;gap:22px;max-width:720px;margin:28px auto 0;text-align:left}
@@ -205,15 +213,15 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .wc h3{font:800 22px/1.2 Nunito,Arial,sans-serif;margin:0 0 6px}.wc p{margin:0;font-size:15px;line-height:1.5;color:#E8EEFF}.wc b{color:#fff;font-weight:800}
 @media(max-width:560px){.wc,.wc.r{grid-template-columns:96px minmax(0,1fr);padding:12px 16px 12px 12px;gap:14px}.wc.r img{order:0}.wc img{width:96px;height:96px}.wc h3{font-size:18px}.wc p{font-size:14px}}</style>
 <section class="band who">
-  <div class="ico"><svg width="50" height="40" viewBox="0 0 100 70" aria-hidden="true"><path d="M22 64a20 20 0 0 1 2-40 27 27 0 0 1 50-6 22 22 0 0 1 6 46z" fill="#fff"/><path d="M38 38q5 5 10 0M56 38q5 5 10 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 48q7 6 14 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="22" font-size="16" font-weight="700" fill="#FFE3A0" font-family="Nunito">z</text></svg></div>
-  <h2>Para quem é o<br>Guia Suave do Sono?</h2>
-  <div class="wl">
-    <div class="wc"><img src="img/gravida.jpg" alt="Ilustração de uma grávida sorridente" loading="lazy"><div><h3>Grávidas</h3><p>Que querem aprender tudo sobre o sono do bebé <b>antes de ele nascer</b>, evitando <b>stress e cansaço</b> por causa dos horários de sono;</p></div></div>
-    <div class="wc r"><img src="img/berco.jpg" alt="Ilustração de uma mãe a olhar o bebé a dormir no berço" loading="lazy"><div><h3>Mães de bebés dos 0 aos 6 meses</h3><p>Que querem criar <b>bons hábitos de sono</b> desde os primeiros meses de vida. Com as orientações do guia, o seu bebé vai <b>crescer a dormir à hora certa</b>;</p></div></div>
-    <div class="wc"><img src="img/mae-colo.jpg" alt="Ilustração de uma mãe com o filho ao colo" loading="lazy"><div><h3>Mães de bebés e crianças dos 7 meses aos 3 anos</h3><p>Se o seu filho <b>já tem mais de 6 meses</b> e ainda <b>não tem bons hábitos de sono</b>, o guia mostra-lhe <b>o que fazer para reduzir os despertares noturnos</b>;</p></div></div>
-    <div class="wc r"><img src="img/pai.jpg" alt="Ilustração de um pai a abraçar o bebé" loading="lazy"><div><h3>Pais que querem ensinar com amor</h3><p>Neste método o seu bebé <b>nunca fica abandonado</b>. Pelo contrário, vai aprender <b>autonomia com amor e respeito</b>;</p></div></div>
-  </div>
-  <a class="btn" href="#oferta" style="margin-top:34px">QUERO O GUIA SUAVE DO SONO</a>
+ <div class="ico"><svg width="50" height="40" viewBox="0 0 100 70" aria-hidden="true"><path d="M22 64a20 20 0 0 1 2-40 27 27 0 0 1 50-6 22 22 0 0 1 6 46z" fill="#fff"/><path d="M38 38q5 5 10 0M56 38q5 5 10 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 48q7 6 14 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="22" font-size="16" font-weight="700" fill="#FFE3A0" font-family="Nunito">z</text></svg></div>
+ <h2>Para quem é o<br>Guia Suave do Sono?</h2>
+ <div class="wl">
+  <div class="wc"><img src="img/gravida.jpg" alt="Ilustração de uma grávida sorridente" loading="lazy"><div><h3>Grávidas</h3><p>Que querem aprender tudo sobre o sono do bebé <b>antes de ele nascer</b>, evitando <b>stress e cansaço</b> por causa dos horários de sono;</p></div></div>
+  <div class="wc r"><img src="img/berco.jpg" alt="Ilustração de uma mãe a olhar o bebé a dormir no berço" loading="lazy"><div><h3>Mães de bebés dos 0 aos 6 meses</h3><p>Que querem criar <b>bons hábitos de sono</b> desde os primeiros meses de vida. Com as orientações do guia, o seu bebé vai <b>crescer a dormir à hora certa</b>;</p></div></div>
+  <div class="wc"><img src="img/mae-colo.jpg" alt="Ilustração de uma mãe com o filho ao colo" loading="lazy"><div><h3>Mães de bebés e crianças dos 7 meses aos 3 anos</h3><p>Se o seu filho <b>já tem mais de 6 meses</b> e ainda <b>não tem bons hábitos de sono</b>, o guia mostra-lhe <b>o que fazer para reduzir os despertares noturnos</b>;</p></div></div>
+  <div class="wc r"><img src="img/pai.jpg" alt="Ilustração de um pai a abraçar o bebé" loading="lazy"><div><h3>Pais que querem ensinar com amor</h3><p>Neste método o seu bebé <b>nunca fica abandonado</b>. Pelo contrário, vai aprender <b>autonomia com amor e respeito</b>;</p></div></div>
+ </div>
+ <a class="btn" href="#oferta" style="margin-top:34px">QUERO O GUIA AGORA</a>
 </section>
 <style>.bonus{background:#1E5BB8;color:#fff;text-align:center}.bonus h2{font:400 clamp(26px,3.4vw,38px)/1.25 Nunito,Arial,sans-serif;max-width:720px;margin:0 auto}.bonus h2 b{font-weight:900}
 .bg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:860px;margin:34px auto 0}
@@ -230,32 +238,32 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .ph2{width:180px;height:160px;border:2px dashed #C9D3EC;border-radius:14px;display:grid;place-items:center;color:#8A93B5;font-size:13px;padding:12px}
 @media(max-width:700px){.bg{grid-template-columns:1fr}}</style>
 <section class="band bonus">
-  <div class="wrap">
-    <h2>Ao adquirir o guia, leva ainda <b>2 BÓNUS EXCLUSIVOS:</b></h2>
-    <div class="bg">
-      <div class="bcard">
-        <h3><b>Bónus 1:</b> Rotinas Prontas, com horários de sono dos 0 aos 3 anos;</h3>
-        <div class="mini" aria-hidden="true">
-          <div class="bk b1"><img src="img/capa.jpg" alt=""></div>
-          <div class="bk b2"><svg width="26" height="26" viewBox="0 0 30 30"><path d="M20 4a11 11 0 1 0 6 18A13 13 0 0 1 20 4z" fill="#FFC95C"/></svg><strong>Rotinas Prontas</strong><small>0 a 3 anos</small><em>BÓNUS</em></div>
-        </div>
-        <p>Vai ter os <b>melhores horários para o seu filho dormir, acordar e fazer as sestas</b>, prontos a usar. Nunca mais precisa de quebrar a cabeça para saber se a rotina do seu filho está adequada. E pode imprimir e <b>deixar com os avós ou na creche</b>!</p>
-        <div class="was">de <s>8,00 €</s></div>
-        <div class="free">Grátis!</div>
-      </div>
-      <div class="bcard">
-        <h3><b>Bónus 2:</b> Diário do Sono, para acompanhar os 14 dias;</h3>
-        <div class="mini" aria-hidden="true">
-          <div class="bk b1"><img src="img/diario-pag.jpg" alt=""></div>
-          <div class="bk b2" style="padding:0;border:0"><img src="img/diario-capa.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
-        </div>
-        <p>Folhas prontas para <b>registar as sestas, a hora de deitar e os despertares</b> de cada dia, com uma página de revisão no fim de cada semana. Assim <b>vê o progresso com os próprios olhos</b>, mesmo nos dias mais cansativos. Pode imprimir ou preencher no tablet!</p>
-        <div class="was">de <s>7,00 €</s></div>
-        <div class="free">Grátis!</div>
-      </div>
+ <div class="wrap">
+  <h2>Ao adquirir o guia, leva ainda <b>2 BÓNUS EXCLUSIVOS:</b></h2>
+  <div class="bg">
+   <div class="bcard">
+    <h3><b>Bónus 1:</b> Rotinas Prontas, com horários de sono dos 0 aos 3 anos;</h3>
+    <div class="mini" aria-hidden="true">
+     <div class="bk b1"><img src="img/capa.jpg" alt=""></div>
+     <div class="bk b2"><svg width="26" height="26" viewBox="0 0 30 30"><path d="M20 4a11 11 0 1 0 6 18A13 13 0 0 1 20 4z" fill="#FFC95C"/></svg><strong>Rotinas Prontas</strong><small>0 a 3 anos</small><em>BÓNUS</em></div>
     </div>
-    <a class="btn" href="#oferta" style="margin-top:36px">QUERO O GUIA E OS BÓNUS</a>
+    <p>Vai ter os <b>melhores horários para o seu filho dormir, acordar e fazer as sestas</b>, prontos a usar. Nunca mais precisa de quebrar a cabeça para saber se a rotina do seu filho está adequada. E pode imprimir e <b>deixar com os avós ou na creche</b>!</p>
+    <div class="was">de <s>8,00 €</s></div>
+    <div class="free">Grátis!</div>
+   </div>
+   <div class="bcard">
+    <h3><b>Bónus 2:</b> Diário do Sono, para acompanhar os 14 dias;</h3>
+    <div class="mini" aria-hidden="true">
+     <div class="bk b1"><img src="img/diario-pag.jpg" alt=""></div>
+     <div class="bk b2" style="padding:0;border:0"><img src="img/diario-capa.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+    </div>
+    <p>Folhas prontas para <b>registar as sestas, a hora de deitar e os despertares</b> de cada dia, com uma página de revisão no fim de cada semana. Assim <b>vê o progresso com os próprios olhos</b>, mesmo nos dias mais cansativos. Pode imprimir ou preencher no tablet!</p>
+    <div class="was">de <s>7,00 €</s></div>
+    <div class="free">Grátis!</div>
+   </div>
   </div>
+  <a class="btn" href="#oferta" style="margin-top:36px">QUERO TUDO ISTO</a>
+ </div>
 </section>
 
 
@@ -279,18 +287,18 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .age b{display:block;font:700 24px Fraunces,serif;color:var(--moon);margin-bottom:6px}.age span{display:block;font-size:14px;color:#C6CCF5}.age p{margin:10px 0 0;font-weight:700;color:#fff;font-size:15px}
 @media(max-width:900px){.ages{grid-template-columns:repeat(2,minmax(0,1fr))}.ages .age:last-child{grid-column:1/-1}}</style>
 <section class="band dark">
-  <div class="wrap c">
-    <h2>Um plano para <em>cada fase</em> do seu bebé</h2>
-    <p style="max-width:620px;margin:0 auto">Porque o sono de um recém-nascido não tem nada a ver com o de uma criança de 2 anos.</p>
-    <div class="ages">
-      <div class="age"><b>0–3 meses</b><span>14–17 h de sono</span><p>Dia e noite trocados</p></div>
-      <div class="age"><b>4–6 meses</b><span>3–4 sestas</span><p>Regressão dos 4 meses</p></div>
-      <div class="age"><b>7–12 meses</b><span>2 sestas</span><p>Ansiedade de separação</p></div>
-      <div class="age"><b>1–2 anos</b><span>2 → 1 sesta</span><p>Passar a uma sesta</p></div>
-      <div class="age"><b>2–3 anos</b><span>1 sesta ou descanso</span><p>Medos e limites</p></div>
-    </div>
-    <a class="btn" href="#oferta" style="margin-top:36px">QUERO O PLANO DO MEU BEBÉ</a>
+ <div class="wrap c">
+  <h2>Um plano para <em>cada fase</em> do seu bebé</h2>
+  <p style="max-width:620px;margin:0 auto">Porque o sono de um recém-nascido não tem nada a ver com o de uma criança de 2 anos.</p>
+  <div class="ages">
+   <div class="age"><b>0-3 meses</b><span>14-17 h de sono</span><p>Dia e noite trocados</p></div>
+   <div class="age"><b>4-6 meses</b><span>3-4 sestas</span><p>Regressão dos 4 meses</p></div>
+   <div class="age"><b>7-12 meses</b><span>2 sestas</span><p>Ansiedade de separação</p></div>
+   <div class="age"><b>1-2 anos</b><span>2 → 1 sesta</span><p>Passar a uma sesta</p></div>
+   <div class="age"><b>2-3 anos</b><span>1 sesta ou descanso</span><p>Medos e limites</p></div>
   </div>
+  <a class="btn" href="#oferta" style="margin-top:36px">QUERO O PLANO DO MEU BEBÉ AGORA</a>
+ </div>
 </section>
 
 
@@ -307,38 +315,38 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .oc .pr .v{font:900 clamp(64px,12vw,84px)/1 Nunito,Arial,sans-serif;color:#2FB344;white-space:nowrap;margin:6px 0 2px}.oc .pr .v sup{font-size:.4em}
 .oc .btn{display:block;margin-top:20px}.oc .secure{text-align:center;font-size:13px;color:#4B5274;margin:12px 0 0}</style>
 <section class="band of2" id="oferta">
-  <div class="wrap">
-    <h2>Veja tudo o que<br><b>vai levar agora:</b></h2>
-    <p class="lead">O Guia Suave do Sono é um produto completo, com acesso imediato a tudo o que <b>precisa para ajudar o seu filho a dormir melhor, noite após noite!</b></p>
-    <div class="oc">
-      <div class="ico2"><svg width="74" height="60" viewBox="0 0 100 70" aria-hidden="true"><path d="M22 64a20 20 0 0 1 2-40 27 27 0 0 1 50-6 22 22 0 0 1 6 46z" fill="#fff"/><path d="M38 38q5 5 10 0M56 38q5 5 10 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 48q7 6 14 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="22" font-size="16" font-weight="700" fill="#FFE3A0" font-family="Nunito">z</text></svg></div>
-      <ul>
-        <li><i>✓</i><span>Guia Suave do Sono <b>completo</b> <s style="color:#C8102E;font-weight:700">24,90 €</s></span></li>
-        <li><i>✓</i><span>Bónus 1: <b>Rotinas Prontas</b> (0 a 3 anos) <s style="color:#C8102E;font-weight:700">8,00 €</s></span></li>
-        <li><i>✓</i><span>Bónus 2: <b>Diário do Sono</b> (14 dias) <s style="color:#C8102E;font-weight:700">7,00 €</s></span></li>
-        <li><i>✓</i><span>O <b>Plano de 14 Dias</b> passo a passo</span></li>
-        <li><i>✓</i><span>Acesso <b>vitalício</b> ao guia</span></li>
-        <li><i>✓</i><span>Acesso <b>imediato</b> por e-mail</span></li>
-      </ul>
-      <p class="urg">Tudo isto por menos do que um jantar fora, com <b>garantia de 14 dias</b>: se não gostar, devolvemos o seu dinheiro.</p>
-      <div class="pr"><small>De <s style="color:#C8102E;font-weight:700">39,90 €</s> por apenas</small><div class="v">9,90<sup> €</sup></div><small>pagamento único</small></div>
-      <a class="btn" href="https://pay.hotmart.com/J108822562G?checkoutMode=10">SIM, QUERO O GUIA AGORA</a>
-      <p class="secure">🔒 Pagamento seguro · Acesso imediato por e-mail</p>
-    </div>
+ <div class="wrap">
+  <h2>Oferta Especial:<br><b>Tudo o que precisa para noites tranquilas</b></h2>
+  <p class="lead">O Guia Suave do Sono é um produto completo, com acesso imediato a tudo o que <b>precisa para ajudar o seu filho a dormir melhor, noite após noite!</b></p>
+  <div class="oc">
+   <div class="ico2"><svg width="74" height="60" viewBox="0 0 100 70" aria-hidden="true"><path d="M22 64a20 20 0 0 1 2-40 27 27 0 0 1 50-6 22 22 0 0 1 6 46z" fill="#fff"/><path d="M38 38q5 5 10 0M56 38q5 5 10 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 48q7 6 14 0" stroke="#14306B" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="22" font-size="16" font-weight="700" fill="#FFE3A0" font-family="Nunito">z</text></svg></div>
+   <ul>
+    <li><i>✓</i><span>Guia Suave do Sono <b>completo</b> <s style="color:#C8102E;font-weight:700">24,90 €</s></span></li>
+    <li><i>✓</i><span>Bónus 1: <b>Rotinas Prontas</b> (0 a 3 anos) <s style="color:#C8102E;font-weight:700">8,00 €</s></span></li>
+    <li><i>✓</i><span>Bónus 2: <b>Diário do Sono</b> (14 dias) <s style="color:#C8102E;font-weight:700">7,00 €</s></span></li>
+    <li><i>✓</i><span>O <b>Plano de 14 Dias</b> passo a passo</span></li>
+    <li><i>✓</i><span>Acesso <b>vitalício</b> ao guia</span></li>
+    <li><i>✓</i><span>Acesso <b>imediato</b> por e-mail</span></li>
+   </ul>
+   <p class="urg"><b>Oferta por tempo limitado.</b> Tudo isto por menos do que um jantar fora. <b>Garantia total de 14 dias</b> - se não transformar as suas noites, devolvemos 100% do seu dinheiro. Sem perguntas.</p>
+   <div class="pr"><small style="color:#C8102E;font-weight:800">OFERTA ESPECIAL · De <s style="color:#C8102E">39,90 €</s> por apenas</small><div class="v">9,90<sup> €</sup></div><small style="font-weight:700">pagamento único · acesso imediato</small></div>
+   <a class="btn" href="https://pay.hotmart.com/J108822562G?checkoutMode=10">SIM! QUERO NOITES TRANQUILAS POR 9,90 €</a>
+   <p class="secure">🔒 Pagamento seguro · Acesso imediato por e-mail</p>
   </div>
+ </div>
 </section>
 
 <style>.gar{display:grid;grid-template-columns:170px minmax(0,1fr);gap:36px;align-items:center;max-width:860px;margin:0 auto}
 @media(max-width:600px){.gar{grid-template-columns:1fr;text-align:center}.gar svg{margin:0 auto}}</style>
 <section class="band">
-  <div class="gar">
-    <svg width="170" height="170" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="76" fill="#1F2A5E"/><circle cx="80" cy="80" r="64" fill="none" stroke="#FFE3A0" stroke-width="2" stroke-dasharray="3 6"/><text x="80" y="84" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="52" fill="#fff">14</text><text x="80" y="110" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#FFE3A0">DIAS DE GARANTIA</text></svg>
-    <div>
-      <h2>Experimente <em>sem risco</em></h2>
-      <p>Leia o guia, aplique o plano e veja como corre lá em casa. Se achar que não é para si, envie um e-mail dentro de 14 dias e devolvemos 100% do valor. Sem perguntas.</p>
-      <a class="btn" href="#oferta" style="margin-top:8px">EXPERIMENTAR SEM RISCO</a>
-    </div>
+ <div class="gar">
+  <svg width="170" height="170" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="76" fill="#1F2A5E"/><circle cx="80" cy="80" r="64" fill="none" stroke="#FFE3A0" stroke-width="2" stroke-dasharray="3 6"/><text x="80" y="84" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="52" fill="#fff">14</text><text x="80" y="110" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#FFE3A0">DIAS DE GARANTIA</text></svg>
+  <div>
+   <h2>Experimente <em>100% sem risco</em></h2>
+   <p>Leia o guia, aplique o plano e veja a diferença nas suas noites. Se por qualquer motivo não ficar satisfeita, envie um e-mail dentro de 14 dias e devolvemos <b>100% do seu dinheiro</b>. Sem burocracia, sem perguntas.</p>
+   <a class="btn" href="#oferta" style="margin-top:8px">EXPERIMENTAR SEM RISCO</a>
   </div>
+ </div>
 </section>
 
 
@@ -348,33 +356,33 @@ src="https://www.facebook.com/tr?id=1174424651964773&ev=PageView&noscript=1"
 .faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--night);color:var(--moon);display:grid;place-items:center;font-size:20px;transition:transform .2s}
 .faq details[open] summary::before{transform:rotate(45deg)}.faq p{margin:0;padding:0 22px 18px 64px;color:var(--soft)}</style>
 <section class="band">
-  <div class="wrap">
-    <h2 class="c">Perguntas <em>frequentes</em></h2>
-    <div class="faq">
-      <details><summary>Como recebo o guia?</summary><p>Logo após a confirmação do pagamento recebe o acesso no e-mail. Lê no telemóvel, tablet ou computador, ou imprime.</p></details>
-      <details><summary>Vou ter de deixar o meu bebé a chorar?</summary><p>Não. Os três métodos do guia mantêm a mãe ou o pai presentes. O bebé nunca fica sozinho a chorar.</p></details>
-      <details><summary>Posso aplicar o método se amamento?</summary><p>Sim, e não precisa de desmamar. O objetivo é que a mama deixe de ser a única forma de adormecer.</p></details>
-      <details><summary>O pai ou os avós podem fazer a rotina?</summary><p>Devem! O segredo está nos passos e não na pessoa. O guia mostra como passar a rotina a quem cuida do bebé.</p></details>
-      <details><summary>Em quanto tempo vejo resultados?</summary><p>Cada bebé tem o seu ritmo. Com consistência, a maioria das famílias nota diferenças no início da noite em 1 a 2 semanas. As sestas demoram mais.</p></details>
-      <details><summary>O pagamento é mensal?</summary><p>Não. Paga 9,90 € uma única vez e o acesso é seu para sempre.</p></details>
-    </div>
-    <div class="c" style="margin-top:30px"><a class="btn" href="#oferta">SIM, QUERO O GUIA POR 9,90 €</a></div>
+ <div class="wrap">
+  <h2 class="c">Perguntas <em>frequentes</em></h2>
+  <div class="faq">
+   <details><summary>Como recebo o guia?</summary><p>Logo após a confirmação do pagamento recebe o acesso no e-mail. Lê no telemóvel, tablet ou computador, ou imprime.</p></details>
+   <details><summary>Vou ter de deixar o meu bebé a chorar?</summary><p>Não. Os três métodos do guia mantêm a mãe ou o pai presentes. O bebé nunca fica sozinho a chorar.</p></details>
+   <details><summary>Posso aplicar o método se amamento?</summary><p>Sim, e não precisa de desmamar. O objetivo é que a mama deixe de ser a única forma de adormecer.</p></details>
+   <details><summary>O pai ou os avós podem fazer a rotina?</summary><p>Devem! O segredo está nos passos e não na pessoa. O guia mostra como passar a rotina a quem cuida do bebé.</p></details>
+   <details><summary>Em quanto tempo vejo resultados?</summary><p>Cada bebé tem o seu ritmo. Com consistência, a maioria das famílias nota diferenças no início da noite em 1 a 2 semanas. As sestas demoram mais.</p></details>
+   <details><summary>O pagamento é mensal?</summary><p>Não. Paga 9,90 € uma única vez e o acesso é seu para sempre.</p></details>
   </div>
+  <div class="c" style="margin-top:30px"><a class="btn" href="#oferta">SIM, QUERO O GUIA AGORA</a></div>
+ </div>
 </section>
 
 <style>.end{position:relative;overflow:hidden;color:#fff;background:var(--deep);padding:72px max(5vw,16px) 36px;text-align:center}
 .end::before{content:"";position:absolute;inset:0;background:url(img/moon-bear.jpg) center/cover;opacity:.3}.end>*{position:relative}
 .end h2{font-size:clamp(34px,5vw,54px)}.end h2 em{color:var(--moon)}.legal{font-size:13px;color:#AEB5DE;margin:40px 0 0}</style>
 <footer class="end">
-  <h2>Boas <em>noites.</em></h2>
-  <a class="btn" href="#oferta">QUERO O GUIA POR 9,90 €</a>
-  <p class="legal">© 2026 Guia Suave do Sono · Todos os direitos reservados<br>Conteúdo informativo, não substitui o pediatra. Imagens ilustrativas: até aos 12 meses o berço deve estar vazio.<br>Política de Privacidade · Termos de Utilização · Livro de Reclamações</p>
+ <h2>Boas <em>noites.</em></h2>
+ <a class="btn" href="#oferta">QUERO O GUIA</a>
+ <p class="legal">© 2026 Guia Suave do Sono · Todos os direitos reservados<br>Conteúdo informativo, não substitui o pediatra. Imagens ilustrativas: até aos 12 meses o berço deve estar vazio.<br>Política de Privacidade · Termos de Utilização · Livro de Reclamações</p>
 </footer>
 
 <style>.stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;transform:translateY(130%);transition:transform .3s}
 .stick.on{transform:none}.stick .btn{width:100%;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 @media(max-width:700px){.stick{display:block}body{padding-bottom:76px}}</style>
-<div class="stick" id="stk"><a class="btn" href="#oferta">QUERO O GUIA · 9,90 €</a></div>
+<div class="stick" id="stk"><a class="btn" href="#oferta">QUERO NOITES TRANQUILAS</a></div>
 <script>{
 document.querySelectorAll('a[href="https://pay.hotmart.com/J108822562G?checkoutMode=10"]').forEach(a=>a.addEventListener('click',()=>{try{fbq('track','InitiateCheckout',{value:9.90,currency:'EUR'})}catch(e){}}));
 const stk=document.getElementById('stk'),off=document.getElementById('oferta');
@@ -387,5 +395,26 @@ const imgs=['baby-bear','nursery','mom','cycle','yawn','star-sleep','mobile','cl
 const row=imgs.map(n=>'<img src="img/'+n+'.jpg" alt="" loading="lazy">').join('');
 const trk=document.getElementById('trk');if(trk)trk.innerHTML=row+row;
 }</script>
+
+<script>
+function updateCountdown() {
+ const now = new Date();
+ const midnight = new Date();
+ midnight.setHours(24, 0, 0, 0);
+ const diff = midnight - now;
+ if (diff <= 0) {
+  document.getElementById('countdown').textContent = 'ENCERRADA';
+  return;
+ }
+ const h = Math.floor(diff / 3600000);
+ const m = Math.floor((diff % 3600000) / 60000);
+ const s = Math.floor((diff % 60000) / 1000);
+ document.getElementById('countdown').textContent = 
+  String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
 </body>
 </html>
